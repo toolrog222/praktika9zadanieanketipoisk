@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Справочник пользователей</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 16px;
+      color: #222;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    #search {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    #load-more {
+      padding: 8px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #f5f5f5;
+      border-radius: 4px;
+    }
+    #load-more:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #message {
+      color: #b00;
+      margin-bottom: 12px;
+      min-height: 20px;
+    }
+    #list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .user-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .user-card:hover {
+      background: #f3f7ff;
+    }
+    .user-card img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #eee;
+    }
+    .user-info {
+      line-height: 1.4;
+      font-size: 14px;
+    }
+    .user-info strong {
+      font-size: 15px;
+    }
+    .user-info .meta {
+      color: #555;
+      font-size: 13px;
+    }
+    .hidden {
+      display: none;
+    }
+    #load-more-wrapper {
+      text-align: center;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <input type="text" id="search" placeholder="Поиск по имени, фамилии, email...">
+  </div>
+  <div id="message"></div>
+  <div id="list"></div>
+  <div id="load-more-wrapper">
+    <button id="load-more">Загрузить ещё</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
